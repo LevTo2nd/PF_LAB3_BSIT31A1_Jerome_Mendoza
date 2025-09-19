@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!-- Hero Banner -->
+<div class="text-center bg-dark text-white p-5 rounded-3 mb-4" style="background: linear-gradient(135deg, #1c1c1c, #2e2e2e);">
+    <img src="~/images/greed_island_logo.png" alt="Greed Island Logo" style="max-height:150px;" class="mb-3" />
+    <h1 class="display-4 fw-bold">Welcome to Greed Island Cards</h1>
+    <p class="lead">Collect, Manage, and Explore your favorite HxH cards!</p>
+</div>
+
+<!-- Intro Section -->
+<div class="text-center mb-5">
+    <h2 class="fw-bold">Your Adventure Starts Here</h2>
+    <p class="text-muted">Create, edit, and explore cards just like the legendary Greed Island game.</p>
+    <a class="btn btn-primary btn-lg" asp-controller="Cards" asp-action="Index">View Cards</a>
+</div>
+
+<!-- Sample Cards Section -->
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <img src="~/images/sample_card1.jpg" class="card-img-top" alt="Sample Card 1" style="object-fit:cover; height:200px;">
+            <div class="card-body">
+                <h5 class="card-title">Accompany</h5>
+                <p class="card-text">A card that lets you instantly travel to another player’s location.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <img src="~/images/sample_card2.jpg" class="card-img-top" alt="Sample Card 2" style="object-fit:cover; height:200px;">
+            <div class="card-body">
+                <h5 class="card-title">Gain</h5>
+                <p class="card-text">A rare Greed Island card that rewards players with powerful items.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <img src="~/images/sample_card3.jpg" class="card-img-top" alt="Sample Card 3" style="object-fit:cover; height:200px;">
+            <div class="card-body">
+                <h5 class="card-title">Book</h5>
+                <p class="card-text">The essential binder used to store all Greed Island cards.</p>
+            </div>
+        </div>
+    </div>
+</div>

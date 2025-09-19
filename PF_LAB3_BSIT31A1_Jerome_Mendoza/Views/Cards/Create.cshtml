@@ -1,0 +1,72 @@
+﻿@model PF_LAB3_BSIT31A1_Jerome_Mendoza.Models.Card
+
+@{
+    ViewData["Title"] = "Create Card";
+}
+
+<h1 class="mb-3">Create Card</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- Name -->
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" placeholder="Enter card name" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <!-- Rarity -->
+            <div class="mb-3">
+                <label asp-for="Rarity" class="form-label"></label>
+                <select asp-for="Rarity" class="form-select">
+                    <option value="">-- Select Rarity --</option>
+                    <option>Common</option>
+                    <option>Rare</option>
+                    <option>Epic</option>
+                    <option>Legendary</option>
+                </select>
+                <span asp-validation-for="Rarity" class="text-danger"></span>
+            </div>
+
+            <!-- Image URL -->
+            <div class="mb-3">
+                <label asp-for="ImageUrl" class="form-label"></label>
+                <input asp-for="ImageUrl" class="form-control" placeholder="Paste image URL" oninput="previewImage(this.value)" />
+                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+            </div>
+
+            <!-- Preview -->
+            <div class="mb-3">
+                <label class="form-label">Preview</label><br />
+                <img id="imgPreview" src="" alt="Image preview" style="max-height:150px; display:none;" />
+            </div>
+
+            <!-- Submit -->
+            <div class="mb-3">
+                <input type="submit" value="Create" class="btn btn-success" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        function previewImage(url) {
+            const img = document.getElementById("imgPreview");
+            if (url) {
+                img.src = url;
+                img.style.display = "block";
+            } else {
+                img.style.display = "none";
+            }
+        }
+    </script>
+}
